@@ -60,8 +60,8 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-navy-deep: var(--navy-deep);
-  --font-display: "Archivo", ui-sans-serif, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, sans-serif;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -79,28 +79,28 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.985 0.006 85);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.22 0.06 260);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.22 0.06 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.22 0.06 260);
-  --primary: oklch(0.3 0.1 260);
+  --primary: oklch(0.36 0.075 255);
   --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.95 0.02 255);
+  --secondary: oklch(0.97 0.014 240);
   --secondary-foreground: oklch(0.3 0.1 260);
-  --muted: oklch(0.95 0.012 85);
+  --muted: oklch(0.975 0.009 240);
   --muted-foreground: oklch(0.48 0.04 260);
-  --accent: oklch(0.78 0.14 80);
+  --accent: oklch(0.79 0.115 85);
   --accent-foreground: oklch(0.22 0.06 260);
-  --gold: oklch(0.78 0.14 80);
+  --gold: oklch(0.79 0.115 85);
   --gold-foreground: oklch(0.22 0.06 260);
   --navy-deep: oklch(0.2 0.07 262);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.89 0.02 255);
+  --border: oklch(0.93 0.014 240);
   --input: oklch(0.86 0.02 255);
-  --ring: oklch(0.78 0.14 80);
+  --ring: oklch(0.79 0.115 85);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -162,3 +162,12 @@
     color: var(--color-foreground);
   }
 }
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { letter-spacing: 0; }
+.hero-wash { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 25%, color-mix(in oklab, var(--background) 75%, transparent) 48%, transparent 80%); }
+.soft-shadow { box-shadow: 0 8px 32px -16px color-mix(in oklab, var(--primary) 18%, transparent); }
+@media (max-width: 767px) {
+  .hero-wash { background: linear-gradient(0deg, var(--background) 0%, color-mix(in oklab, var(--background) 94%, transparent) 40%, color-mix(in oklab, var(--background) 25%, transparent) 100%); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
