@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
-  ShieldCheck, ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, Car, ArrowRight,
+  ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, Car, ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "@/components/BrandMark";
 import hero from "../assets/hero.jpg";
 import crack from "../assets/crack.jpg";
 import level from "../assets/level.jpg";
@@ -67,7 +68,7 @@ function Index() {
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2">
-      <span className="grid size-9 place-items-center rounded-md bg-gold text-gold-foreground"><ShieldCheck className="size-5" /></span>
+      <BrandMark className={`h-9 w-auto ${light ? "text-primary-foreground" : "text-primary"}`} />
       <span className={`font-display text-lg font-semibold ${light ? "text-primary-foreground" : "text-primary"}`}>
         Building <span className="text-primary">Basics</span>
       </span>
