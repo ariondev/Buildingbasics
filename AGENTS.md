@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Travel fee logic lives in src/lib/travel.ts as a pure function with a test; keeps pricing rules in one place.
+- Landing page is a single route with anchor sections for the mock-up stage.
