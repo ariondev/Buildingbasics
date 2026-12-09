@@ -81,10 +81,10 @@ function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Logo />
         <nav className="hidden gap-7 text-sm font-medium text-muted-foreground md:flex">
-          <a href="#services" className="hover:text-gold">Services</a>
-          <a href="#process" className="hover:text-gold">How it works</a>
-          <a href="#travel" className="hover:text-gold">Travel costs</a>
-          <a href="#quote" className="hover:text-gold">Contact</a>
+          <a href="#services" className="hover:text-gold-text">Services</a>
+          <a href="#process" className="hover:text-gold-text">How it works</a>
+          <a href="#travel" className="hover:text-gold-text">Travel costs</a>
+          <a href="#quote" className="hover:text-gold-text">Contact</a>
         </nav>
         <Button asChild className="bg-gold text-gold-foreground shadow-none hover:bg-gold/85"><a href="#quote">Get a quote <ArrowRight /></a></Button>
       </div>
@@ -99,13 +99,13 @@ function HeroSection() {
       <div className="hero-wash absolute inset-0" />
       <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-40 md:py-8 lg:py-16">
         <div className="max-w-lg">
-          <p className="mb-5 flex items-center gap-2 text-xs font-medium uppercase text-primary"><MapPin className="size-3.5" /> Independent inspections · Western Cape</p>
+          <p className="mb-5 flex items-center gap-2 text-xs font-medium uppercase text-gold-text"><MapPin className="size-3.5" /> Independent inspections · Western Cape</p>
           <h1 className="font-display text-4xl font-medium leading-tight lg:text-5xl">Building Basics</h1>
           <p className="mt-4 font-display text-3xl font-normal leading-snug text-primary lg:text-4xl">A clearer picture.<br />A more confident sale.</p>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">Find the little things before they become big surprises. Independent snag assessments to help you prepare your home for its next owner.</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="bg-gold text-gold-foreground shadow-none hover:bg-gold/85"><a href="#quote">Get a free quote <ArrowRight /></a></Button>
-            <Button asChild variant="link" className="px-2"><a href="#services">Explore our services <ArrowRight /></a></Button>
+            <Button asChild variant="link" className="px-2 text-gold-text"><a href="#services">Explore our services <ArrowRight /></a></Button>
           </div>
         </div>
       </div>
@@ -170,7 +170,7 @@ function TrustBar() {
 function Services() {
   return (
     <section id="services" className="mx-auto max-w-6xl px-5 py-20">
-      <p className="text-sm font-semibold uppercase text-muted-foreground">Our services</p>
+      <p className="text-sm font-semibold uppercase text-gold-text">Our services</p>
       <h2 className="mt-2 max-w-2xl font-display text-3xl font-medium text-primary md:text-4xl">Thoughtful checks. Clear answers.</h2>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
@@ -203,7 +203,7 @@ function Process() {
           <img src={level} alt="Inspector checking a floor with a spirit level" loading="lazy" className="mt-10 aspect-[3/4] w-full rounded-lg object-cover" />
         </div>
         <div>
-          <p className="text-sm font-semibold uppercase text-muted-foreground">How it works</p>
+          <p className="text-sm font-semibold uppercase text-gold-text">How it works</p>
           <h2 className="mt-2 font-display text-3xl font-medium md:text-4xl">A simple path to selling with confidence.</h2>
           <ol className="mt-8 space-y-6">
             {steps.map(([t, d], i) => (
@@ -276,7 +276,7 @@ function QuoteSection() {
     <section id="quote" className="bg-muted">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <p className="text-sm font-semibold uppercase text-muted-foreground">Contact us</p>
+          <p className="text-sm font-semibold uppercase text-gold-text">Contact us</p>
           <h2 className="mt-2 font-display text-3xl font-medium text-primary md:text-4xl">Let’s get your home ready.</h2>
           <p className="mt-3 text-muted-foreground">Send us your details and we'll confirm a quote and inspection date within one working day.</p>
           <ul className="mt-8 space-y-4 text-primary">
