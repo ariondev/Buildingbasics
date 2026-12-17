@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
-  ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, Car, ArrowRight,
+  ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
@@ -10,7 +10,6 @@ import hero from "../assets/hero.jpg";
 import crack from "../assets/crack.jpg";
 import level from "../assets/level.jpg";
 import { sendEnquiry } from "../lib/enquiry";
-import { TOWNS, travelFee, FREE_KM, RATE_PER_KM, BASE_TOWN } from "../lib/travel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,18 +25,19 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PHONE = "021 555 0142";
+const PHONE = "071 769 0290";
+const PHONE_LINK = "tel:+27717690290";
 const EMAIL = "info@buildingbasics.co.za";
 
 const SEND_FAILED = `Sorry, your request was not sent. Please call ${PHONE} or email ${EMAIL}.`;
 
 const services = [
-  { icon: ClipboardCheck, title: "Pre-listing snag assessment", price: "from R2 950", text: "Know your home before it goes on the market. A room-by-room inspection with every finding photographed and explained." },
-  { icon: Ruler, title: "Finishes & workmanship", price: "included", text: "Small details make a difference on show day. We check tiling, paint, joinery, doors and windows for finish quality." },
-  { icon: Droplets, title: "Damp & waterproofing", price: "from R1 200", text: "Moisture-meter readings on walls, wet areas and roof spaces to catch leaks before winter does." },
-  { icon: Zap, title: "Plumbing & electrical visual check", price: "included", text: "Taps, drainage, geysers, DB boards and plug points tested for obvious faults and compliance flags." },
-  { icon: FileText, title: "Detailed snag report", price: "within 48h", text: "An easy-to-follow, photo-referenced PDF you can share with your estate agent and use to plan repairs." },
-  { icon: Home, title: "Re-inspection", price: "from R1 450", text: "A second look after repairs, so you can move towards listing and handover with greater peace of mind." },
+  { icon: ClipboardCheck, title: "Pre-listing snag assessment", text: "Know your home before it goes on the market. A room-by-room inspection with every finding photographed and explained." },
+  { icon: Ruler, title: "Finishes & workmanship", text: "Small details make a difference on show day. We check tiling, paint, joinery, doors and windows for finish quality." },
+  { icon: Droplets, title: "Damp & waterproofing", text: "Moisture-meter readings on walls, wet areas and roof spaces to catch leaks before winter does." },
+  { icon: Zap, title: "Plumbing & electrical visual check", text: "Taps, drainage, geysers, DB boards and plug points checked for obvious faults." },
+  { icon: FileText, title: "Detailed snag report", text: "An easy-to-follow, photo-referenced PDF you can share with your estate agent and use to plan repairs." },
+  { icon: Home, title: "Re-inspection", text: "A second look after repairs, so you can move towards listing and handover with greater peace of mind." },
 ];
 
 const leadSchema = z.object({
@@ -61,7 +61,6 @@ function Index() {
       </section>
       <Services />
       <Process />
-      <Calculator />
       <QuoteSection />
       <Footer />
     </div>
@@ -87,7 +86,6 @@ function Header() {
         <nav className="hidden gap-7 text-sm font-medium text-muted-foreground md:flex">
           <a href="#services" className="hover:text-gold-text">Services</a>
           <a href="#process" className="hover:text-gold-text">How it works</a>
-          <a href="#travel" className="hover:text-gold-text">Travel costs</a>
           <a href="#quote" className="hover:text-gold-text">Contact</a>
         </nav>
         <Button asChild className="bg-gold text-gold-foreground shadow-none hover:bg-gold/85"><a href="#quote">Get a quote <ArrowRight /></a></Button>
@@ -192,7 +190,6 @@ function Services() {
           <article key={s.title} className="group rounded-lg border border-border bg-card p-6 transition-colors hover:border-gold/50">
             <div className="flex items-start justify-between">
               <span className="grid size-11 place-items-center rounded-full bg-secondary text-primary"><s.icon className="size-5" /></span>
-              <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-primary">{s.price}</span>
             </div>
             <h3 className="mt-4 font-display text-lg font-semibold text-primary">{s.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
@@ -234,45 +231,6 @@ function Process() {
   );
 }
 
-function Calculator() {
-  const [town, setTown] = useState("Stellenbosch");
-  const [custom, setCustom] = useState("");
-  const km = town === "custom" ? Number(custom) || 0 : TOWNS.find((t) => t.name === town)?.km ?? 0;
-  const fee = travelFee(km);
-  return (
-    <section id="travel" className="mx-auto max-w-6xl px-5 py-20">
-      <div className="grid gap-10 border-y bg-background py-10 md:grid-cols-2">
-        <div>
-          <span className="grid size-12 place-items-center rounded-full bg-secondary text-primary"><Car className="size-6" /></span>
-          <h2 className="mt-4 font-display text-3xl font-medium text-primary">Travel cost calculator</h2>
-          <p className="mt-3 text-muted-foreground">
-            We're based in {BASE_TOWN}. The first {FREE_KM} km are free; beyond that we charge R{RATE_PER_KM.toFixed(2)} per km for the return trip.
-          </p>
-          <label className="mt-6 block text-sm font-medium">
-            Where is the property?
-            <select value={town} onChange={(e) => setTown(e.target.value)} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5">
-              {TOWNS.map((t) => <option key={t.name} value={t.name}>{t.name} ({t.km} km)</option>)}
-              <option value="custom">Other — enter distance</option>
-            </select>
-          </label>
-          {town === "custom" && (
-            <label className="mt-3 block text-sm font-medium">
-              One-way distance from {BASE_TOWN} (km)
-              <input type="number" min={0} max={1000} value={custom} onChange={(e) => setCustom(e.target.value)} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5" />
-            </label>
-          )}
-        </div>
-        <div className="flex flex-col justify-center rounded-lg bg-secondary p-8 text-primary">
-          <p className="text-sm uppercase text-muted-foreground">Estimated travel fee</p>
-          <p className="mt-2 font-display text-5xl font-medium" data-testid="travel-fee">{fee === 0 ? "FREE" : `R${fee.toLocaleString("en-ZA")}`}</p>
-          <p className="mt-3 text-sm text-muted-foreground">{km} km one way · {km * 2} km return</p>
-          <Button asChild size="lg" className="mt-6 bg-gold text-gold-foreground shadow-none hover:bg-gold/85"><a href="#quote">Get my full quote <ArrowRight /></a></Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function QuoteSection() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
@@ -302,10 +260,10 @@ function QuoteSection() {
           <h2 className="mt-2 font-display text-3xl font-medium text-primary md:text-4xl">Let’s get your home ready.</h2>
           <p className="mt-3 text-muted-foreground">Send us your details and we'll confirm a quote and inspection date within one working day.</p>
           <ul className="mt-8 space-y-4 text-primary">
-            <li className="flex gap-3"><Phone className="size-5 text-gold" /> {PHONE}</li>
-            <li className="flex gap-3"><Mail className="size-5 text-gold" /> {EMAIL}</li>
-            <li className="flex gap-3"><MapPin className="size-5 text-gold" /> 14 Voortrekker Road, Bellville, 7530</li>
-            <li className="flex gap-3"><Clock className="size-5 text-gold" /> Mon–Fri 07:30–17:00 · Sat 08:00–12:00</li>
+            <li className="flex gap-3"><Phone className="size-5 text-gold" /> <a href={PHONE_LINK} className="hover:underline">{PHONE}</a></li>
+            <li className="flex gap-3"><Mail className="size-5 text-gold" /> <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a></li>
+            <li className="flex gap-3"><MapPin className="size-5 text-gold" /> 15 Moreson Avenue, Valmary Park, Durbanville, 7550</li>
+            <li className="flex gap-3"><Clock className="size-5 text-gold" /> Mon–Fri 09:00–17:00</li>
           </ul>
         </div>
         <div className="rounded-lg border bg-card p-7 soft-shadow">

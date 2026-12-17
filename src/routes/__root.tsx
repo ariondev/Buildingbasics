@@ -81,14 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Building Basics — Pre-handover Snag Assessments" },
-      { name: "description", content: "Independent pre-handover snag assessments for new homes across the Western Cape." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Building Basics — Pre-handover Snag Assessments" },
-      { property: "og:description", content: "Independent pre-handover snag assessments for new homes across the Western Cape." },
+      { title: "Building Basics — Home Seller Inspections, Western Cape" },
+      { name: "description", content: "Independent home inspections for sellers across the Western Cape." },
+      { name: "author", content: "Building Basics" },
+      { property: "og:title", content: "Building Basics — Home Seller Inspections, Western Cape" },
+      { property: "og:description", content: "Independent home inspections for sellers across the Western Cape." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
