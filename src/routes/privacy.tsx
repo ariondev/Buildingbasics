@@ -71,7 +71,7 @@ function Privacy() {
             <li><strong>Call-back form:</strong> your name and phone number, so that we can call you.</li>
             <li><strong>Quote form:</strong> your name, phone number, email address, the property's suburb or town, the service you want and any notes you add, so that we can prepare a quote and arrange an inspection.</li>
             <li><strong>Calls and emails:</strong> the details you give us, so that we can help you.</li>
-            <li><strong>Website visits, only if you agree to cookies:</strong> pages viewed, how you found us, your general location and the type of device you use, so that we can improve the website.</li>
+            <li><strong>Website visits, only if you agree to cookies:</strong> pages viewed, how you found us, your general location and the type of device you use, so that we can improve the website, see which adverts bring in enquiries and show our adverts to people who may be interested.</li>
           </ul>
           <p>
             Giving us your details is your choice. If you leave out something a form needs, we cannot call you back or prepare
@@ -84,20 +84,23 @@ function Privacy() {
           <p>We do not sell your information. We share it only with:</p>
           <ul className={list}>
             <li>the companies and people who run our website and email for us;</li>
-            <li>Google, which provides our website statistics, only if you agree to cookies; and</li>
+            <li>Google, which provides our website statistics, only if you agree to cookies;</li>
+            <li>Meta, which runs Facebook and Instagram, only if you agree to cookies; and</li>
             <li>authorities or others, where the law requires it.</li>
           </ul>
           <p>
-            Google may store and use statistics outside South Africa, including in the United States, where privacy laws may
-            differ from ours. Google's <a className={link} href="https://policies.google.com/privacy">privacy policy</a> explains
-            how it protects information.
+            We tell Google and Meta that an enquiry was sent, but not what you typed in the form. Meta may link your visit to
+            your Facebook or Instagram account. Both companies may store and use this information outside South Africa, including
+            in the United States, where privacy laws may differ from ours. See
+            the <a className={link} href="https://policies.google.com/privacy">Google privacy policy</a> and
+            the <a className={link} href="https://www.facebook.com/privacy/policy/">Meta privacy policy</a>.
           </p>
         </Part>
 
         <Part title="Cookies">
           <p>
-            Cookies are small files saved on your device. We use Google Analytics cookies to count visits and enquiries. They
-            load only if you agree, and the website works the same if you do not. Your browser also remembers your answer so
+            Cookies are small files saved on your device. We use Google Analytics cookies to count visits and enquiries,
+            and Meta Pixel cookies to measure and target our Facebook and Instagram adverts. They load only if you agree, and the website works the same if you do not. Your browser also remembers your answer so
             that we do not keep asking.
           </p>
           <Button variant="outline" onClick={() => { forgetChoice(); window.location.reload(); }}>Change my cookie choice</Button>
