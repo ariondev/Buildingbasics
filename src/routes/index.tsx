@@ -178,6 +178,7 @@ function CallbackCard() {
           <Honeypot />
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <Button disabled={sending} className="h-11 w-full shadow-none">{sending ? "Sending…" : "Call me back"} <Phone /></Button>
+          <PrivacyLine />
         </form>
       )}
     </div>
@@ -197,6 +198,10 @@ function Field({ label, name, type = "text", error }: { label: string; name: str
 // Hidden from people; bots that fill it in are ignored by enquiry.php.
 function Honeypot() {
   return <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />;
+}
+
+function PrivacyLine() {
+  return <p className="text-xs text-muted-foreground">We use your details only to deal with your enquiry. See our <a href="/privacy/" className="underline underline-offset-2">privacy notice</a>.</p>;
 }
 
 function TrustBar() {
@@ -322,6 +327,7 @@ function QuoteSection() {
               <Honeypot />
               {sendError && <p role="alert" className="text-sm text-destructive sm:col-span-2">{sendError}</p>}
               <Button disabled={sending} className="h-11 bg-gold text-gold-foreground shadow-none hover:bg-gold/85 sm:col-span-2">{sending ? "Sending…" : "Send my request"} <ArrowRight /></Button>
+              <div className="sm:col-span-2"><PrivacyLine /></div>
             </form>
           )}
         </div>
@@ -335,7 +341,7 @@ function Footer() {
     <footer className="border-t bg-background text-muted-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm md:flex-row md:items-center md:justify-between">
         <Logo />
-        <p>© 2026 Building Basics · buildingbasics.co.za · Serving the Western Cape</p>
+        <p>© 2026 Building Basics · buildingbasics.co.za · Serving the Western Cape · <a href="/privacy/" className="underline underline-offset-2 hover:text-primary">Privacy notice</a></p>
       </div>
     </footer>
   );

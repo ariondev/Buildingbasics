@@ -26,6 +26,18 @@ export function saveChoice(choice: Choice): void {
   try { localStorage.setItem(CHOICE_KEY, choice); } catch { /* storage blocked: ask again next visit */ }
 }
 
+// Clears the saved answer and Google's cookies, so the question is asked again on the next load.
+export function forgetChoice(): void {
+  try { localStorage.removeItem(CHOICE_KEY); } catch { /* nothing was saved */ }
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0]?.trim() ?? "";
+    if (!name.startsWith("_ga")) continue;
+    for (const domain of ["", "; domain=.buildingbasics.co.za"]) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    }
+  }
+}
+
 function addScript(src: string): void {
   const script = document.createElement("script");
   script.async = true;
