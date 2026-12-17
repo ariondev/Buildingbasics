@@ -6,21 +6,36 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
-import hero from "../assets/hero.jpg";
-import crack from "../assets/crack.jpg";
-import level from "../assets/level.jpg";
+import hero from "../assets/hero.webp";
+import crack from "../assets/crack.webp";
+import level from "../assets/level.webp";
+import { trackLead } from "../lib/analytics";
 import { sendEnquiry } from "../lib/enquiry";
+
+const SITE = "https://buildingbasics.co.za";
+const TITLE = "Pre-Sale Home Inspections, Western Cape | Building Basics";
+const DESCRIPTION = "Selling your home? Get an independent pre-sale inspection and a clear photo report before you list. Based in Durbanville, serving the Western Cape.";
+const SHARE_IMAGE = `${SITE}/share.jpg`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Building Basics — Home Seller Inspections, Western Cape" },
-      { name: "description", content: "Independent home inspections for sellers across the Western Cape. Understand your property before listing with a clear, photo-referenced snag assessment." },
-      { property: "og:title", content: "Building Basics — Sell with Confidence" },
-      { property: "og:description", content: "A clearer picture of your home before you sell. Independent snag assessments across the Western Cape." },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: `${SITE}/` },
+      { property: "og:site_name", content: "Building Basics" },
+      { property: "og:locale", content: "en_ZA" },
+      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Building Basics: A clearer picture. A more confident sale." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(BUSINESS) }],
   }),
   component: Index,
 });
@@ -28,6 +43,21 @@ export const Route = createFileRoute("/")({
 const PHONE = "071 769 0290";
 const PHONE_LINK = "tel:+27717690290";
 const EMAIL = "info@buildingbasics.co.za";
+
+// Tells search engines who the business is and where it works.
+const BUSINESS = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Building Basics",
+  description: DESCRIPTION,
+  url: `${SITE}/`,
+  image: SHARE_IMAGE,
+  telephone: "+27717690290",
+  email: EMAIL,
+  address: { "@type": "PostalAddress", addressLocality: "Durbanville", addressRegion: "Western Cape", postalCode: "7550", addressCountry: "ZA" },
+  areaServed: { "@type": "AdministrativeArea", name: "Western Cape" },
+  openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
+};
 
 const SEND_FAILED = `Sorry, your request was not sent. Please call ${PHONE} or email ${EMAIL}.`;
 
@@ -102,7 +132,7 @@ function HeroSection() {
       <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-40 md:py-8 lg:py-16">
         <div className="max-w-lg">
           <p className="mb-5 flex items-center gap-2 text-xs font-medium uppercase text-gold-text"><MapPin className="size-3.5" /> Independent inspections · Western Cape</p>
-          <h1 className="font-display text-4xl font-medium leading-tight lg:text-5xl">Building Basics</h1>
+          <h1 className="font-display text-4xl font-medium leading-tight lg:text-5xl">Home inspections before you sell</h1>
           <p className="mt-4 font-display text-3xl font-normal leading-snug text-primary lg:text-4xl">A clearer picture.<br />A more confident sale.</p>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">Find the little things before they become big surprises. Independent snag assessments to help you prepare your home for its next owner.</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -129,7 +159,7 @@ function CallbackCard() {
     setError(""); setSending(true);
     const sent = await sendEnquiry("callback", fd);
     setSending(false);
-    if (sent) setDone(true); else setError(SEND_FAILED);
+    if (sent) { setDone(true); trackLead("callback"); } else setError(SEND_FAILED);
   }
   return (
     <div className="self-center rounded-lg border bg-card p-6 text-card-foreground soft-shadow">
@@ -250,7 +280,7 @@ function QuoteSection() {
     setErrors({}); setSending(true);
     const sent = await sendEnquiry("quote", fd);
     setSending(false);
-    if (sent) setDone(true); else setSendError(SEND_FAILED);
+    if (sent) { setDone(true); trackLead("quote"); } else setSendError(SEND_FAILED);
   }
   return (
     <section id="quote" className="bg-muted">
@@ -262,7 +292,7 @@ function QuoteSection() {
           <ul className="mt-8 space-y-4 text-primary">
             <li className="flex gap-3"><Phone className="size-5 text-gold" /> <a href={PHONE_LINK} className="hover:underline">{PHONE}</a></li>
             <li className="flex gap-3"><Mail className="size-5 text-gold" /> <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a></li>
-            <li className="flex gap-3"><MapPin className="size-5 text-gold" /> 15 Moreson Avenue, Valmary Park, Durbanville, 7550</li>
+            <li className="flex gap-3"><MapPin className="size-5 text-gold" /> Durbanville, Western Cape</li>
             <li className="flex gap-3"><Clock className="size-5 text-gold" /> Mon–Fri 09:00–17:00</li>
           </ul>
         </div>
@@ -305,7 +335,7 @@ function Footer() {
     <footer className="border-t bg-background text-muted-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm md:flex-row md:items-center md:justify-between">
         <Logo />
-        <p>© 2026 Building Basics (Pty) Ltd · buildingbasics.co.za · Serving the Western Cape</p>
+        <p>© 2026 Building Basics · buildingbasics.co.za · Serving the Western Cape</p>
       </div>
     </footer>
   );

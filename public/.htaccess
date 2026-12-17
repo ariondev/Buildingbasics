@@ -1,0 +1,9 @@
+# One address for the site: https://buildingbasics.co.za
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(www\.)?buildingbasics\.co\.za$ [NC]
+RewriteRule ^ https://buildingbasics.co.za%{REQUEST_URI} [R=301,L]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^www\.buildingbasics\.co\.za$ [NC]
+RewriteRule ^ https://buildingbasics.co.za%{REQUEST_URI} [R=301,L]
