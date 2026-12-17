@@ -1,6 +1,6 @@
-// Paste the IDs here to switch tracking on. While both are empty, nothing loads and no banner shows.
-// Publish a privacy notice before adding either one.
-export const GA_ID = ""; // Google Analytics 4, looks like "G-XXXXXXXXXX"
+// Tracking loads only after a visitor agrees. With both IDs empty, nothing loads and no banner shows.
+// The site needs a published privacy notice while either ID is set.
+export const GTM_ID = "GTM-NKBHFFT2"; // Google tag; Google Analytics is set up inside this container, so do not add it here too
 export const PIXEL_ID = ""; // Meta (Facebook) Pixel, digits only
 
 const CHOICE_KEY = "analytics-consent";
@@ -11,7 +11,7 @@ declare global {
   interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; fbq?: Queue; _fbq?: Queue }
 }
 
-export const trackingConfigured = (): boolean => Boolean(GA_ID || PIXEL_ID);
+export const trackingConfigured = (): boolean => Boolean(GTM_ID || PIXEL_ID);
 
 export function savedChoice(): Choice | null {
   try {
@@ -39,14 +39,13 @@ let started = false;
 export function startTracking(): void {
   if (started) return;
   started = true;
-  if (GA_ID) {
+  if (GTM_ID) {
     const layer = (window.dataLayer ??= []);
     // Google's tag reads the arguments object itself, so an array does not work here.
     // eslint-disable-next-line prefer-rest-params
     window.gtag = function gtag() { layer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", GA_ID);
-    addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
+    addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
   }
   if (PIXEL_ID) {
     const fbq: Queue = (...args) => { if (fbq.callMethod) fbq.callMethod(...args); else fbq.queue?.push(args); };
