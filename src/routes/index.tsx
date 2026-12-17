@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
-  ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, ArrowRight,
+  ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, Facebook, Instagram, ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
@@ -13,6 +13,8 @@ import { trackLead } from "../lib/analytics";
 import { sendEnquiry } from "../lib/enquiry";
 
 const SITE = "https://buildingbasics.co.za";
+const FACEBOOK = "https://www.facebook.com/profile.php?id=61596882287872";
+const INSTAGRAM = "https://www.instagram.com/buildingbasicssa/";
 const TITLE = "Pre-Sale Home Inspections, Western Cape | Building Basics";
 const DESCRIPTION = "Selling your home? Get an independent pre-sale inspection and a clear photo report before you list. Based in Durbanville, serving the Western Cape.";
 const SHARE_IMAGE = `${SITE}/share.jpg`;
@@ -52,6 +54,7 @@ const BUSINESS = {
   description: DESCRIPTION,
   url: `${SITE}/`,
   image: SHARE_IMAGE,
+  sameAs: [FACEBOOK, INSTAGRAM],
   telephone: "+27717690290",
   email: EMAIL,
   address: { "@type": "PostalAddress", addressLocality: "Durbanville", addressRegion: "Western Cape", postalCode: "7550", addressCountry: "ZA" },
@@ -341,6 +344,10 @@ function Footer() {
     <footer className="border-t bg-background text-muted-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm md:flex-row md:items-center md:justify-between">
         <Logo />
+        <div className="flex gap-2 text-primary">
+          <a href={FACEBOOK} aria-label="Building Basics on Facebook" className="grid size-11 place-items-center rounded-full border hover:border-gold hover:text-gold-text"><Facebook className="size-5" /></a>
+          <a href={INSTAGRAM} aria-label="Building Basics on Instagram" className="grid size-11 place-items-center rounded-full border hover:border-gold hover:text-gold-text"><Instagram className="size-5" /></a>
+        </div>
         <p>© 2026 Building Basics · buildingbasics.co.za · Serving the Western Cape · <a href="/privacy/" className="underline underline-offset-2 hover:text-primary">Privacy notice</a></p>
       </div>
     </footer>
