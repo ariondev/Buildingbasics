@@ -9,6 +9,7 @@ import { BrandMark } from "@/components/BrandMark";
 import hero from "../assets/hero.jpg";
 import crack from "../assets/crack.jpg";
 import level from "../assets/level.jpg";
+import { sendEnquiry } from "../lib/enquiry";
 import { TOWNS, travelFee, FREE_KM, RATE_PER_KM, BASE_TOWN } from "../lib/travel";
 
 export const Route = createFileRoute("/")({
@@ -27,6 +28,8 @@ export const Route = createFileRoute("/")({
 
 const PHONE = "021 555 0142";
 const EMAIL = "info@buildingbasics.co.za";
+
+const SEND_FAILED = `Sorry, your request was not sent. Please call ${PHONE} or email ${EMAIL}.`;
 
 const services = [
   { icon: ClipboardCheck, title: "Pre-listing snag assessment", price: "from R2 950", text: "Know your home before it goes on the market. A room-by-room inspection with every finding photographed and explained." },
@@ -117,13 +120,18 @@ function HeroSection() {
 function CallbackCard() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false);
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     const fd = new FormData(e.currentTarget);
     const r = z.object({ name: z.string().trim().min(2).max(100), phone: z.string().trim().regex(/^[0-9 +()-]{9,20}$/) })
       .safeParse({ name: fd.get("name"), phone: fd.get("phone") });
     if (!r.success) return setError("Please enter your name and a valid phone number.");
-    setError(""); setDone(true);
+    setError(""); setSending(true);
+    const sent = await sendEnquiry("callback", fd);
+    setSending(false);
+    if (sent) setDone(true); else setError(SEND_FAILED);
   }
   return (
     <div className="self-center rounded-lg border bg-card p-6 text-card-foreground soft-shadow">
@@ -139,8 +147,9 @@ function CallbackCard() {
           <p className="text-sm text-muted-foreground">Thinking of selling? Let’s talk about your property.</p>
           <Field label="Your name" name="name" />
           <Field label="Phone number" name="phone" type="tel" />
-          {error && <p className="text-sm text-destructive">{error}</p>}
-          <Button className="h-11 w-full shadow-none">Call me back <Phone /></Button>
+          <Honeypot />
+          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+          <Button disabled={sending} className="h-11 w-full shadow-none">{sending ? "Sending…" : "Call me back"} <Phone /></Button>
         </form>
       )}
     </div>
@@ -155,6 +164,11 @@ function Field({ label, name, type = "text", error }: { label: string; name: str
       {error && <span className="mt-1 block text-xs text-destructive">{error}</span>}
     </label>
   );
+}
+
+// Hidden from people; bots that fill it in are ignored by enquiry.php.
+function Honeypot() {
+  return <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />;
 }
 
 function TrustBar() {
@@ -262,8 +276,12 @@ function Calculator() {
 function QuoteSection() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
+    setSendError("");
     const fd = new FormData(e.currentTarget);
     const r = leadSchema.safeParse(Object.fromEntries(fd));
     if (!r.success) {
@@ -271,7 +289,10 @@ function QuoteSection() {
       for (const i of r.error.issues) errs[String(i.path[0])] = i.message;
       return setErrors(errs);
     }
-    setErrors({}); setDone(true);
+    setErrors({}); setSending(true);
+    const sent = await sendEnquiry("quote", fd);
+    setSending(false);
+    if (sent) setDone(true); else setSendError(SEND_FAILED);
   }
   return (
     <section id="quote" className="bg-muted">
@@ -310,7 +331,9 @@ function QuoteSection() {
                 Listing / handover date & notes (optional)
                 <textarea name="message" rows={4} maxLength={1000} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5" />
               </label>
-              <Button className="h-11 bg-gold text-gold-foreground shadow-none hover:bg-gold/85 sm:col-span-2">Send my request <ArrowRight /></Button>
+              <Honeypot />
+              {sendError && <p role="alert" className="text-sm text-destructive sm:col-span-2">{sendError}</p>}
+              <Button disabled={sending} className="h-11 bg-gold text-gold-foreground shadow-none hover:bg-gold/85 sm:col-span-2">{sending ? "Sending…" : "Send my request"} <ArrowRight /></Button>
             </form>
           )}
         </div>
