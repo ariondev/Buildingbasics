@@ -62,7 +62,7 @@ function Privacy() {
           </p>
           <p>
             Email: <a className={link} href="mailto:info@buildingbasics.co.za">info@buildingbasics.co.za</a><br />
-            Phone: <a className={link} href="tel:+27717690290">071 769 0290</a>
+            Phone: <a className={link} href="tel:+27799557555">079 955 7555</a>
           </p>
         </Part>
 

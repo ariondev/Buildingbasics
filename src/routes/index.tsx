@@ -42,8 +42,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PHONE = "071 769 0290";
-const PHONE_LINK = "tel:+27717690290";
+const PHONE = "079 955 7555";
+const PHONE_LINK = "tel:+27799557555";
 const EMAIL = "info@buildingbasics.co.za";
 
 // Tells search engines who the business is and where it works.
@@ -55,7 +55,7 @@ const BUSINESS = {
   url: `${SITE}/`,
   image: SHARE_IMAGE,
   sameAs: [FACEBOOK, INSTAGRAM],
-  telephone: "+27717690290",
+  telephone: "+27799557555",
   email: EMAIL,
   address: { "@type": "PostalAddress", addressLocality: "Durbanville", addressRegion: "Western Cape", postalCode: "7550", addressCountry: "ZA" },
   areaServed: { "@type": "AdministrativeArea", name: "Western Cape" },
