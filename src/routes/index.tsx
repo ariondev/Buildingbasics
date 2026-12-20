@@ -2,14 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
-  ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, Facebook, Instagram, ArrowRight,
+  ClipboardCheck, Ruler, Droplets, Zap, Home, FileText, MapPin, Phone, Mail, Clock, CheckCircle2, Facebook, Instagram, MessageCircle, ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
 import hero from "../assets/hero.webp";
 import crack from "../assets/crack.webp";
 import level from "../assets/level.webp";
-import { trackLead } from "../lib/analytics";
+import { trackLead, trackWhatsApp } from "../lib/analytics";
 import { sendEnquiry } from "../lib/enquiry";
 
 const SITE = "https://buildingbasics.co.za";
@@ -44,6 +44,7 @@ export const Route = createFileRoute("/")({
 
 const PHONE = "079 955 7555";
 const PHONE_LINK = "tel:+27799557555";
+const WHATSAPP_LINK = `https://wa.me/27799557555?text=${encodeURIComponent("Hi Building Basics, I'd like a quote for a home inspection.")}`;
 const EMAIL = "info@buildingbasics.co.za";
 
 // Tells search engines who the business is and where it works.
@@ -96,6 +97,7 @@ function Index() {
       <Process />
       <QuoteSection />
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
@@ -207,6 +209,15 @@ function PrivacyLine() {
   return <p className="text-xs text-muted-foreground">We use your details only to deal with your enquiry. See our <a href="/privacy/" className="underline underline-offset-2">privacy notice</a>.</p>;
 }
 
+// Sits below the cookie bar, which covers it until the visitor has answered.
+function WhatsAppButton() {
+  return (
+    <a href={WHATSAPP_LINK} target="_blank" rel="noopener" onClick={trackWhatsApp} className="fixed bottom-4 right-4 z-30 flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground soft-shadow hover:bg-primary/90">
+      <MessageCircle className="size-5" /> WhatsApp us
+    </a>
+  );
+}
+
 function TrustBar() {
   const items = ["Independent advice", "Photo-referenced findings", "Report within 48 hours", "Across the Western Cape"];
   return (
@@ -299,6 +310,7 @@ function QuoteSection() {
           <p className="mt-3 text-muted-foreground">Send us your details and we'll confirm a quote and inspection date within one working day.</p>
           <ul className="mt-8 space-y-4 text-primary">
             <li className="flex gap-3"><Phone className="size-5 text-gold" /> <a href={PHONE_LINK} className="hover:underline">{PHONE}</a></li>
+              <li className="flex items-center gap-3"><MessageCircle className="size-5 text-gold" /> <a href={WHATSAPP_LINK} target="_blank" rel="noopener" onClick={trackWhatsApp} className="hover:underline">WhatsApp us</a></li>
             <li className="flex gap-3"><Mail className="size-5 text-gold" /> <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a></li>
             <li className="flex gap-3"><MapPin className="size-5 text-gold" /> Durbanville, Western Cape</li>
             <li className="flex gap-3"><Clock className="size-5 text-gold" /> Mon–Fri 09:00–17:00</li>
@@ -342,7 +354,7 @@ function QuoteSection() {
 function Footer() {
   return (
     <footer className="border-t bg-background text-muted-foreground">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pb-24 pt-10 text-sm md:flex-row md:items-center md:justify-between">
         <Logo />
         <div className="flex gap-2 text-primary">
           <a href={FACEBOOK} aria-label="Building Basics on Facebook" className="grid size-11 place-items-center rounded-full border hover:border-gold hover:text-gold-text"><Facebook className="size-5" /></a>

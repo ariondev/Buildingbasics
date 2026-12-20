@@ -73,6 +73,13 @@ export function startTracking(): void {
   }
 }
 
+// Counts a tap on a WhatsApp link.
+export function trackWhatsApp(): void {
+  if (!started) return;
+  window.gtag?.("event", "whatsapp_click");
+  window.fbq?.("track", "Contact", { content_name: "whatsapp" });
+}
+
 // Counts a sent enquiry. No names, numbers or addresses are passed on.
 export function trackLead(form: "callback" | "quote"): void {
   if (!started) return;

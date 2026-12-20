@@ -49,7 +49,7 @@ function Privacy() {
       </header>
       <main id="privacy-notice" className="mx-auto max-w-3xl px-5 py-12 leading-relaxed">
         <h1 className="font-display text-3xl font-medium text-primary md:text-4xl">Privacy notice</h1>
-        <p className="mt-3 text-sm text-muted-foreground">Last updated: 17 December 2026</p>
+        <p className="mt-3 text-sm text-muted-foreground">Last updated: 20 December 2026</p>
         <p className="mt-6">
           This notice explains what we do with your personal information when you use this website or contact us. We follow
           the Protection of Personal Information Act 4 of 2013 (POPIA).
@@ -70,7 +70,7 @@ function Privacy() {
           <ul className={list}>
             <li><strong>Call-back form:</strong> your name and phone number, so that we can call you.</li>
             <li><strong>Quote form:</strong> your name, phone number, email address, the property's suburb or town, the service you want and any notes you add, so that we can prepare a quote and arrange an inspection.</li>
-            <li><strong>Calls and emails:</strong> the details you give us, so that we can help you.</li>
+            <li><strong>Calls, emails and WhatsApp:</strong> the details you give us, so that we can help you. WhatsApp also shows us your number and profile name.</li>
             <li><strong>Website visits, only if you agree to cookies:</strong> pages viewed, how you found us, your general location and the type of device you use, so that we can improve the website, see which adverts bring in enquiries and show our adverts to people who may be interested.</li>
           </ul>
           <p>
@@ -85,11 +85,12 @@ function Privacy() {
           <ul className={list}>
             <li>the companies and people who run our website and email for us;</li>
             <li>Google, which provides our website statistics, only if you agree to cookies;</li>
-            <li>Meta, which runs Facebook and Instagram, only if you agree to cookies; and</li>
+            <li>Meta, which runs Facebook and Instagram, only if you agree to cookies;</li>
+            <li>WhatsApp, which is also owned by Meta, only if you choose to message us there; and</li>
             <li>authorities or others, where the law requires it.</li>
           </ul>
           <p>
-            We tell Google and Meta that an enquiry was sent, but not what you typed in the form. Meta may link your visit to
+            If you agree to cookies, we tell Google and Meta that an enquiry was sent or a WhatsApp link was tapped, but not what you typed. Meta may link your visit to
             your Facebook or Instagram account. Both companies may store and use this information outside South Africa, including
             in the United States, where privacy laws may differ from ours. See
             the <a className={link} href="https://policies.google.com/privacy">Google privacy policy</a> and
